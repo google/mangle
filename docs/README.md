@@ -14,6 +14,7 @@ documentation.
 - [Built-in Operations](spec_builtin_operations.md)
 - [Relational algebra](spec_explain_relational_algebra.md)
 - [Declarations](spec_decls.md)
+- [Trait Solving](traitsolving.md)
 
 ## Implementation
 

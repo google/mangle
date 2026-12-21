@@ -149,7 +149,10 @@ func (q QueryContext) EvalPremise(premise ast.Term, subst unionfind.UnionFind) (
 		}
 		decl := q.PredToDecl[p.Predicate]
 		if decl != nil && decl.DeferredPredicate() {
-			err := q.EvalQuery(p, decl.Modes()[0], subst, func(fact ast.Atom) error {
+			// The query's arguments were evaluated against the caller's
+			// substitution above, so the inputs are ground.
+			// Enter with a fresh union-find.
+			err := q.EvalQuery(p, decl.Modes()[0], unionfind.New(), func(fact ast.Atom) error {
 				newsubst, err := unionfind.UnifyTermsExtend(p.Args, fact.Args, subst)
 				if err != nil {
 					return err

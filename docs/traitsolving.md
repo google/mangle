@@ -93,13 +93,6 @@ termination, the last two are workarounds for the current toolchain.
    marked as input, which matches the discipline of the trait systems
    being encoded: selection runs *after* types are known.
 
-4. **Do not end a clause in a name constant.** A clause ending in
-   `C = /vec.` fails to parse: the CONSTANT lexer rule includes `.`
-   among its characters, so `/vec.` is one token and the clause's dot
-   disappears. End the clause in an atom instead (`is_vec(C)`, a
-   recursive call, or a `:match_*` premise). This is a lexer wart, not
-   a semantic restriction.
-
 Base type matching goes through facts (`is_int(Ty)`) rather than
 equality, mostly because of rule 4; it also reads more like an impl
 head.

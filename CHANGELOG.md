@@ -1,5 +1,33 @@
 # Changelog
 
+## v0.8.0
+
+Released: 2026-12-22
+
+### Breaking change: names must end in a letter or digit
+
+- A name constant (e.g. `/friday` or `/person/hilbert`) could previously
+  end in any of the punctuation characters allowed inside a name
+  (`.`, `-`, `_`, `~`, `%`). A trailing `.` was the most harmful of
+  these: in a clause such as `p(X) :- X = /friday.` the lexer took
+  `/friday.` to be the name and the clause lost its terminating dot,
+  which surfaced as a confusing syntax error at the end of the clause
+  (the clause was missing its terminating dot).
+- Each slash-separated part of a name must now end in a letter or a
+  digit; the punctuation characters may still occur between letters and
+  digits (`/home.cern/news-2024` and `/bar-1logjam` remain valid).
+  Names like `/foo.`, `/foo-`, `/foo_`, `/foo~` and `/foo%` are now
+  rejected with a syntax error (`/foo.` is lexed as the name `/foo`
+  followed by the `.` token). The lexer rule is `CONSTANT : '/'
+  CONSTANT_PART ('/' CONSTANT_PART)*` with `CONSTANT_PART :
+  CONSTANT_CHAR* (LETTER | DIGIT)`.
+- **Migration:** remove the trailing punctuation from names, or append a
+  letter or digit (e.g. `/foo.` → `/foo`). Note that the runtime
+  constructor `ast.Name` is unchanged; only the surface syntax is
+  affected.
+- The name syntax is now documented in `readthedocs/basictypes.md`,
+  `docs/spec_datamodel.md` and the grammar in `parse/README.md`.
+
 ## v0.7.0
 
 Released: 2026-10-15

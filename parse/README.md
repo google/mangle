@@ -32,6 +32,8 @@ cmp ::= expr op expr
 op ::= '=' | '!=' | '<' | '>'
 
 constant   ::= name, number or string constant
+name       ::= name-part ('/' name-part)*
+name-part  ::= '/' (letter | digit | '.' | '-' | '_' | '~' | '%')* (letter | digit)
 fn-ident   ::= ident (starting with 'fn:')
 pred-ident ::= ident (not starting with 'fn:')
 

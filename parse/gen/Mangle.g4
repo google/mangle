@@ -183,8 +183,12 @@ NAME : ':'? ('a'..'z') ( NAME_CHAR | ('.' NAME_CHAR) )*;
 TYPENAME : 'A'..'Z' ( NAME_CHAR | ('.' NAME_CHAR) )*;
 DOT_TYPE : '.' TYPENAME;
 
+// A name constant is a sequence of name parts, each starting with '/'. A name part
+// must end in a letter or digit, so that a name can never swallow the '.' that
+// terminates a clause (e.g. in `p(X) :- X = /foo.` the name is `/foo`).
 fragment CONSTANT_CHAR : LETTER | DIGIT | '.' | '-' | '_' | '~' | '%';
-CONSTANT : '/' CONSTANT_CHAR+ ('/' CONSTANT_CHAR+)*;
+fragment CONSTANT_PART : CONSTANT_CHAR* (LETTER | DIGIT);
+CONSTANT : '/' CONSTANT_PART ('/' CONSTANT_PART)*;
 
 STRING : (SHORT_STRING | LONG_STRING);
 BYTESTRING : 'b'STRING;

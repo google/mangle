@@ -19,6 +19,14 @@ sequence of characters:
  * digits `0`..`9`
  * punctuation characters `.` | `-` | `_` | `~` | `%`
 
+A name part must **end in a letter or a digit**. The punctuation
+characters `.` | `-` | `_` | `~` | `%` may only occur *between* letters
+and digits. This ensures that a name is always followed by a delimiter,
+in particular by the `.` that terminates a clause: in `p(X) :- X = /friday.`
+the name is `/friday`, and the final `.` ends the clause. (Before v0.8.0,
+`/friday.` would have been parsed as a single name, and the clause would
+have lacked its terminating dot.)
+
 Through the use of
 [percent-encoding](https://en.wikipedia.org/wiki/Percent-encoding) it is
 possible to encode many other characters.

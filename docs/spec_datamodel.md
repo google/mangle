@@ -20,7 +20,10 @@ Every "object" is referred by an identifier called a *constant symbol*, or
 
 Among the user-defined constants are *name constants* or *names*. Names can have
 multiple parts, with each part starting with a slash `/` followed by a
-non-empty sequence of characters. Examples are `/friday`, or `/person/hilbert`.
+non-empty sequence of letters, digits and the punctuation characters `.`, `-`,
+`_`, `~` and `%`, and ending in a letter or digit. Examples are `/friday`, or
+`/person/hilbert`. Requiring the final letter or digit means that a name can
+never run into the `.` that terminates a clause.
 
 Constants are *unique*: distinct constants always refer to distinct objects.
 In other words, there is only one built-on notion of equality. This has

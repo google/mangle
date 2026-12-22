@@ -535,6 +535,18 @@ func TestParseUnitNegative(t *testing.T) {
 			name: "invalid function",
 			str:  "fn:(n()).",
 		},
+		{
+			name: "name ending in a dot swallows the terminating dot",
+			str:  "a(X) :- X = /foo..",
+		},
+		{
+			name: "name part ending in a dot",
+			str:  "a(/bar/baz.).",
+		},
+		{
+			name: "name ending in an underscore",
+			str:  "a(/bar_).",
+		},
 	}
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
@@ -580,6 +592,21 @@ func TestParseClausePositive(t *testing.T) {
 				ast.Ineq{name("/foo"), ast.Variable{"Xyz"}},
 			}),
 		},
+		{
+			name: "clause body ending in a name (the dot terminates the clause)",
+			str:  "foo(X) :- X = /friday, X != /person/hilbert.",
+			want: ast.NewClause(ast.NewAtom("foo", ast.Variable{"X"}), []ast.Term{
+				ast.Eq{ast.Variable{"X"}, name("/friday")},
+				ast.Ineq{ast.Variable{"X"}, name("/person/hilbert")},
+			}),
+		},
+		{
+			name: "name with interior punctuation before the terminating dot",
+			str:  "foo(X) :- X = /home.cern/news-2024.",
+			want: ast.NewClause(ast.NewAtom("foo", ast.Variable{"X"}), []ast.Term{
+				ast.Eq{ast.Variable{"X"}, name("/home.cern/news-2024")},
+			}),
+		},
 	}
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
@@ -621,6 +648,10 @@ func TestParseClauseNegative(t *testing.T) {
 		{
 			name: "missing body",
 			str:  "a(B) :-",
+		},
+		{
+			name: "name ending in a hyphen",
+			str:  "a(X) :- X = /foo-.",
 		},
 	}
 	for _, test := range tests {
@@ -1011,6 +1042,18 @@ func TestParseTermNegative(t *testing.T) {
 		{
 			name: "bad struct",
 			str:  "{ /foo : }",
+		},
+		{
+			name: "constant ending in a hyphen",
+			str:  "/bar-",
+		},
+		{
+			name: "constant ending in a tilde",
+			str:  "/bar~",
+		},
+		{
+			name: "constant ending in a percent sign",
+			str:  "/bar%",
 		},
 	}
 	for _, test := range tests {

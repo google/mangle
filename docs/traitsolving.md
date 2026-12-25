@@ -60,10 +60,12 @@ argument. Larger arities nest pairs (`fn:pair(/result,
 fn:pair(T, E))` for `Result<T, E>`), or a dedicated list of arguments
 can be used with `fn:struct`.
 
-## The encoding rules
+## The encoding
 
-Four rules make the encoding well-behaved. The first two are about
-termination, the last two are workarounds for the current toolchain.
+In order to make sure that the resulting deduction rules are
+well-behaved, we need to write the Mangle deduction rules in a certain
+way. The first two of these encoding rules are about termination, the last is
+specific to the Mangle toolchain to make it behave more like PROLOG.
 
 1. **Keep rule heads flat.** The head of an impl-clause mentions only
    variables (`holds(T, Ty)`), never a compound term like
@@ -87,15 +89,11 @@ termination, the last two are workarounds for the current toolchain.
 3. **Mark the query predicate `deferred()` with all-input modes.**
    Deferred predicates are evaluated by backward chaining (SLD
    resolution, see `engine/topdown.go`), driven by the query. This is
-   the evaluation strategy a trait solver needs: you ask about a
+   the evaluation strategy we need for a trait solver: you ask about a
    concrete application, and only the impls whose heads can match are
    visited. Deferred predicates must have all argument positions
    marked as input, which matches the discipline of the trait systems
    being encoded: selection runs *after* types are known.
-
-Base type matching goes through facts (`is_int(Ty)`) rather than
-equality, mostly because of rule 4; it also reads more like an impl
-head.
 
 ## Associated types
 
